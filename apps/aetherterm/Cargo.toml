@@ -1,0 +1,56 @@
+[package]
+name = "aetherterm"
+description = "A fast, secure, GPU-accelerated terminal"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# Everything is compiled in by default and stays dormant until used. AI and
+# plugins also need to be enabled in the configuration.
+default = ["gpu", "git", "preview", "ai", "plugins"]
+# Metal on macOS, wgpu elsewhere.
+gpu = ["aether-render/gpu", "dep:aether-wgpu"]
+git = ["dep:aether-git"]
+# File previews and PNG images in the terminal.
+preview = ["dep:aether-preview"]
+ai = ["dep:aether-ai"]
+plugins = ["dep:aether-plugin"]
+
+[dependencies]
+aether-config.workspace = true
+aether-core.workspace = true
+aether-input.workspace = true
+aether-layout.workspace = true
+aether-pty.workspace = true
+aether-render.workspace = true
+aether-security.workspace = true
+aether-session.workspace = true
+aether-vt.workspace = true
+arboard.workspace = true
+image.workspace = true
+softbuffer.workspace = true
+unicode-segmentation.workspace = true
+unicode-width.workspace = true
+winit.workspace = true
+aether-ai = { workspace = true, optional = true }
+aether-git = { workspace = true, optional = true }
+aether-plugin = { workspace = true, optional = true }
+aether-preview = { workspace = true, optional = true }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2.workspace = true
+objc2-app-kit.workspace = true
+objc2-foundation.workspace = true
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+aether-wgpu = { workspace = true, optional = true }
+
+[dev-dependencies]
+tempfile.workspace = true
+wat.workspace = true

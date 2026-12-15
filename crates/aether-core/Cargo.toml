@@ -1,0 +1,15 @@
+[package]
+name = "aether-core"
+description = "Shared primitives: colours, render cells, limits, bounded queues"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+bitflags.workspace = true
+bytemuck.workspace = true

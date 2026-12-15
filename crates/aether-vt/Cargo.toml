@@ -1,0 +1,26 @@
+[package]
+name = "aether-vt"
+description = "VT parser and terminal state machine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+aether-core.workspace = true
+aether-grid.workspace = true
+aether-protocol.workspace = true
+aether-security.workspace = true
+base64.workspace = true
+bitflags.workspace = true
+miniz_oxide.workspace = true
+unicode-segmentation.workspace = true
+unicode-width.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+vte.workspace = true

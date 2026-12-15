@@ -1,0 +1,18 @@
+[package]
+name = "aether-wgpu"
+description = "wgpu renderer for Linux and Windows"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+aether-core.workspace = true
+aether-render = { workspace = true, features = ["gpu"] }
+bytemuck.workspace = true
+pollster.workspace = true
+wgpu.workspace = true

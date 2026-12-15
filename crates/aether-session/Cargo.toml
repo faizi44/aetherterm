@@ -1,0 +1,24 @@
+[package]
+name = "aether-session"
+description = "Session threads, channels and frame mailbox"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+aether-core.workspace = true
+aether-grid.workspace = true
+aether-vt.workspace = true
+aether-pty.workspace = true
+aether-security.workspace = true
+aether-protocol.workspace = true
+crossbeam-channel.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

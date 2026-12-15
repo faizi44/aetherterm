@@ -1,0 +1,4 @@
+name = "counter"
+abi = 1
+module = "plugin.wasm"
+capabilities = ["status", "commands"]

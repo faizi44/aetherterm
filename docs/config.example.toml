@@ -1,0 +1,74 @@
+# AetherTerm configuration. Copy to ~/.config/aetherterm/config.toml
+# (Windows: %APPDATA%\aetherterm\config.toml). Every setting is optional.
+# Lines starting with "#: " show a setting and an example value.
+
+[font]
+#: family = "Menlo"       # empty or missing: JetBrains Mono, built in
+#: ligatures = true       # draw -> and != as one symbol, if the font can
+#: size = 13.0
+#: line_height = 1.0
+
+[window]
+#: columns = 120
+#: rows = 36
+#: padding = 6.0
+#: renderer = "auto"      # auto, gpu or cpu
+#: option_as_alt = "left" # macOS: none, left, right or both
+#: tab_bar = "always"     # or auto: only with two or more tabs
+#: confirm_close = true   # ask if a program is still running
+#: menu_bar = true        # macOS: false saves about 2 MB; needs a restart
+
+[cursor]
+#: shape = "block"        # block, underline or bar
+#: blink = false
+
+[theme]
+#: name = "Aether"        # Dracula, Nord, Tokyo Night, Catppuccin Mocha, One Dark,
+                         # Gruvbox Dark, Solarized Dark, Solarized Light,
+                         # Green on Black, GitHub Light
+#: foreground = "#d5dae6"
+#: background = "#11141c"
+#: cursor = "#86e6e4"
+#: selection = "#2f3b57"
+#: ansi = ["#1b1f2a", "#f0717b"]   # up to 16
+
+[scrollback]
+#: rows = 10000           # per pane
+#: max_megabytes = 16     # per pane, whatever the row count
+
+[shell]
+#: program = "/bin/zsh"
+#: args = ["-l"]
+#: integration = true     # zsh and bash 4.4+; needed for command blocks
+
+[security]
+#: clipboard_write = "ask"   # allow, ask or deny (OSC 52)
+#: clipboard_read = "deny"
+#: set_title = true
+#: hyperlinks = true
+#: images = true
+#: confirm_paste = true
+
+[git]
+#: enabled = true
+
+[autocomplete]
+#: enabled = true
+
+# Off unless enabled here. Nothing is sent without you seeing it first.
+[ai]
+#: enabled = false
+#: provider = "anthropic"          # or "openai-compatible" for local models
+#: endpoint = "http://localhost:11434/v1"
+#: model = "my-local-model"
+#: api_key_env = "ANTHROPIC_API_KEY"
+
+[plugins]
+#: enabled = false
+#: directory = "/path/to/plugins"
+
+[plugins.grants]
+#: clock = ["status"]
+
+[keys]
+#: "ctrl+shift+t" = "new_tab"

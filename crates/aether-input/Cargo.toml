@@ -1,0 +1,16 @@
+[package]
+name = "aether-input"
+description = "Keyboard, mouse and paste encoding"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+aether-core.workspace = true
+aether-security.workspace = true
+bitflags.workspace = true

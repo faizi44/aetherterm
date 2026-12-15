@@ -1,0 +1,19 @@
+[package]
+name = "aether-pty"
+description = "Shell discovery, PTY spawning and shell integration"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow = "1" # portable-pty's error type
+portable-pty.workspace = true
+thiserror.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+rustix.workspace = true

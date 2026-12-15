@@ -1,0 +1,31 @@
+[package]
+name = "aether-tests"
+description = "Tests that span several crates"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+path = "lib.rs"
+
+[dependencies]
+aether-core.workspace = true
+aether-render = { workspace = true, features = ["gpu"] }
+aether-security.workspace = true
+aether-vt.workspace = true
+aether-wgpu.workspace = true
+image.workspace = true
+
+[[test]]
+name = "render"
+path = "render.rs"
+
+[[bench]]
+name = "throughput"
+path = "throughput.rs"
+harness = false
