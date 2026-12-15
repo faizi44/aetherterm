@@ -93,7 +93,11 @@ fn wait_for_program(rig: &common::Rig, want: Option<&str>) {
 #[test]
 fn running_programs_are_named() {
     let dir = tempfile::tempdir().unwrap();
-    let rig = start("/bin/zsh", &["-f", "-i"], dir.path(), None);
+    let (shell, args) = match Path::new("/bin/zsh").exists() {
+        true => ("/bin/zsh", ["-f", "-i"]),
+        false => ("/bin/bash", ["--norc", "-i"]),
+    };
+    let rig = start(shell, &args, dir.path(), None);
     wait_for_program(&rig, None);
     rig.type_text("sleep 100\r");
     wait_for_program(&rig, Some("sleep"));

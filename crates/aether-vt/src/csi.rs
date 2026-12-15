@@ -313,7 +313,8 @@ impl State {
         self.reply(format!("\x1bP1$r{value}\x1b\\").as_bytes());
     }
 
-    /// XTGETTCAP for a fixed set of names; unknown names are not echoed.
+    /// XTGETTCAP for a fixed set of names. Others get no answer: Vim asks for
+    /// dozens at once, and what arrives after it has quit ends up at the prompt.
     pub(crate) fn report_capabilities(&mut self, names: &[u8]) {
         for name in names.split(|b| *b == b';') {
             let reply: &[u8] = match name.to_ascii_uppercase().as_slice() {
@@ -322,7 +323,7 @@ impl State {
                 b"436F" => b"\x1bP1+r436F=323536\x1b\\",
                 b"636F6C6F7273" => b"\x1bP1+r636F6C6F7273=323536\x1b\\",
                 b"524742" => b"\x1bP1+r524742=38\x1b\\",
-                _ => b"\x1bP0+r\x1b\\",
+                _ => continue,
             };
             self.reply(reply);
         }

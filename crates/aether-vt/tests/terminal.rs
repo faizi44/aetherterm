@@ -453,6 +453,9 @@ fn colours_in_the_history_make_room() {
 fn reports_for_vim_and_neovim() {
     let mut t = term(10, 2);
     assert_eq!(replies(&mut t, "\x1b[>c"), "\x1b[>1;277;0c");
+    // Vim asks for many key codes at once; only known names are answered.
+    let codes = "\x1bP+q6B75\x1b\\\x1bP+q436F\x1b\\\x1bP+q2531\x1b\\";
+    assert_eq!(replies(&mut t, codes), "\x1bP1+r436F=323536\x1b\\");
     let style = "\x1b[0m\x1b[4:3m\x1bP$qm\x1b\\";
     assert_eq!(replies(&mut t, style), "\x1bP1$r0;4:3m\x1b\\");
     let colours = "\x1b[0;1;38;5;9;48;2;1;2;3m\x1bP$qm\x1b\\";
