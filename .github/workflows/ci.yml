@@ -7,6 +7,11 @@ on:
 permissions:
   contents: read
 
+# A newer push makes the run before it pointless.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
   CARGO_INCREMENTAL: 0
 
@@ -23,7 +28,7 @@ jobs:
       - run: rustup show
       - run: cargo fmt --all --check
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
-      - run: cargo test --workspace --locked
+      - run: cargo test --workspace --locked --no-fail-fast
       - run: cargo check -p aetherterm --no-default-features --locked
 
   dependencies:

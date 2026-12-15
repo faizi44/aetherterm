@@ -11,6 +11,7 @@ allow = [
     "Apache-2.0 WITH LLVM-exception",
     "BSD-2-Clause",
     "BSD-3-Clause",
+    "BSL-1.0",
     "CC0-1.0",
     "CDLA-Permissive-2.0",
     "ISC",
@@ -31,6 +32,4 @@ unknown-registry = "deny"
 unknown-git = "deny"
 
 [advisories]
-ignore = [
-    { id = "RUSTSEC-2026-0192", reason = "ttf-parser is unmaintained, not vulnerable; winit uses it for window borders on Wayland" },
-]
+ignore = []

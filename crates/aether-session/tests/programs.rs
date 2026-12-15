@@ -203,7 +203,7 @@ fn pagers_editors_and_monitors() {
     }
     if exists("/usr/bin/man") {
         let mut rig = start("/usr/bin/man", &["ls"], dir.path(), None);
-        rig.wait("manual page", |f, _| f.text().contains("NAME") && f.text().contains("list"));
+        rig.wait("manual page", |f, _| f.text().contains("NAME") && f.text().contains("SYNOPSIS"));
         rig.type_text("q");
         exited(&mut rig);
     }

@@ -144,7 +144,7 @@ mod tests {
     fn integration_is_wired_per_shell() {
         let dir = Path::new("/x");
         let zsh = ShellSpec::new(Some("/bin/zsh".into()), vec![], None, Some(dir));
-        assert_eq!(env(&zsh, "ZDOTDIR").unwrap(), "/x/zsh");
+        assert_eq!(env(&zsh, "ZDOTDIR").unwrap(), dir.join("zsh").as_os_str());
         let bash = ShellSpec::new(Some("/bin/bash".into()), vec![], None, Some(dir));
         assert_eq!(bash.args[0], "--rcfile");
         let plain = ShellSpec::new(Some("/bin/zsh".into()), vec!["-f".into()], None, Some(dir));
