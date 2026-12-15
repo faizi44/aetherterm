@@ -73,6 +73,9 @@ Twenty tabs, each holding the same 12,000 lines of source code:
 3. Go to **System Settings → Privacy & Security**, scroll down, and choose **Open
    Anyway** next to AetherTerm. You only do this once.
 
+   On macOS 14 or older, right-click AetherTerm in Applications and choose **Open**
+   instead of steps 2 and 3.
+
 macOS asks because the app is not signed with a paid Apple developer account yet.
 If you would rather not trust a download, [build it yourself](#build-it-yourself): it is
 one command. Each [release](https://github.com/faizi44/aetherterm/releases) lists a
