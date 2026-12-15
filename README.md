@@ -101,6 +101,20 @@ can look different from your laptop.
   <img src="assets/screenshot-search.png" alt="Searching for a word, with all seven matches marked." width="800">
 </p>
 
+### Aether Assist
+
+**Stuck on a command? Ask without leaving the prompt.** Press `Cmd+I`, say what you
+want or why something failed, and get an answer with a command that fits your shell.
+
+- **You see it first.** The exact text is on screen before anything is sent, with
+  likely passwords and keys masked.
+- **You stay in charge.** A suggested command is typed at your prompt. It never runs
+  by itself.
+- **You pick the model.** A cloud service, or one on your own computer that keeps
+  everything there.
+
+It is off until you turn it on. [Set up Aether Assist](docs/ASSIST.md)
+
 ### And the rest
 
 - **Splits** to the right and down, resized with the mouse.
@@ -114,8 +128,7 @@ can look different from your laptop.
   Korean, input methods, and box drawing without gaps.
 - **Modern protocols:** Kitty graphics and keyboard, synchronized updates, curly
   underlines, hyperlinks. [All of them](docs/PROTOCOLS.md)
-- **Off unless you want them:** [AI help](#ai-help) with commands, and
-  [plugins](docs/plugin-example/plugin.wat) in a sandbox.
+- **[Plugins](docs/plugin-example/plugin.wat)** that run in a sandbox. Off by default.
 
 ## Shortcuts
 
@@ -136,6 +149,7 @@ all shortcuts.
 | Complete | `Ctrl+Space` | `Ctrl+Space` |
 | Preview a file | `Cmd+O` | `Ctrl+Shift+P` |
 | Git status | `Cmd+G` | `Ctrl+Shift+G` |
+| Aether Assist | `Cmd+I` | `Ctrl+Shift+I` |
 | Open a link | `Cmd+click` | `Ctrl+click` |
 | Settings | `Cmd+,` | `Ctrl+,` |
 
@@ -167,25 +181,6 @@ confirm_close = true
 [Every option, explained](docs/config.example.toml). The file is
 `~/.config/aetherterm/config.toml`, or `%APPDATA%\aetherterm\config.toml` on Windows.
 
-### AI help
-
-Off by default. You see the exact text before it is sent, with likely secrets
-masked. A suggested command is typed at your prompt, never run.
-
-```toml
-[ai]
-enabled = true
-# Claude by default, using ANTHROPIC_API_KEY or ANTHROPIC_AUTH_TOKEN.
-# For a model on your own computer instead:
-# provider = "openai-compatible"
-# endpoint = "http://localhost:11434/v1"
-# model = "your-model"
-```
-
-For Claude, sign in with `ant auth login` and start AetherTerm with
-`ANTHROPIC_AUTH_TOKEN="$(ant auth print-credentials --access-token)"`, or set
-`ANTHROPIC_API_KEY`.
-
 ## Build it yourself
 
 You need [Rust](https://rustup.rs). The right version installs itself.
@@ -198,7 +193,7 @@ scripts/bundle-macos.sh     # build dist/AetherTerm.app
 ```
 
 `cargo build --release --no-default-features --features gpu` leaves out Git,
-previews, AI and plugins.
+previews, Aether Assist and plugins.
 
 ```sh
 cargo test --workspace
@@ -220,6 +215,7 @@ This is version 0.1, and young. Keep your current terminal around while you try 
 - **Not there yet:** reopening windows and tabs after quitting, tabs that can be
   dragged out of their window, rectangular selection, screen-reader support. The emoji
   picker and dictation probably do not work.
+- **Aether Assist** has been tested against a stand-in server, not with a real model yet.
 
 Found something? [Open an issue](https://github.com/faizi44/aetherterm/issues). For
 security problems, please use
